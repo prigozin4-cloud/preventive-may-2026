@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>המלצות רפואה מונעת למבוגרים</title>
+    <style>
+        :root {
+            --primary-color: #1e3a5f;
+            --primary-hover: #152c48;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --border-color: #cbd5e1;
+            --text-main: #334155;
+            --text-muted: #64748b;
+            --tag-bg: #f1f5f9;
+            --tag-text: #475569;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--primary-color);
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        hr.header-line {
+            border: 0;
+            height: 2px;
+            background-color: var(--primary-color);
+            margin-bottom: 40px;
+            width: 100%;
+        }
+
+        .form-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 25px 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 25px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            margin-bottom: 40px;
+        }
+
+        .form-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        label {
+            font-weight: bold;
+            color: var(--primary-color);
+            font-size: 16px;
+        }
+
+        input[type="number"], select {
+            padding: 8px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 16px;
+            background-color: #fff;
+        }
+
+        input[type="number"] {
+            width: 80px;
+        }
+
+        select {
+            width: 110px;
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            font-family: inherit;
+            transition: background-color 0.2s;
+        }
+
+        button:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .print-btn {
+            background-color: #475569;
+        }
+        .print-btn:hover {
+            background-color: #334155;
+        }
+
+        .results-container {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .columns-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+            align-items: start;
+        }
+
+        .column-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 20px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+            min-height: 200px;
+        }
+
+        .column-title {
+            color: white;
+            background-color: var(--primary-color);
+            padding: 10px;
+            margin: -20px -20px 20px -20px;
+            border-top-left-radius: 5px;
+            border-top-right-radius: 5px;
+            font-size: 16px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .rec-item {
+            margin-bottom: 18px;
+            padding-bottom: 14px;
+            border-bottom: 1px dashed #e2e8f0;
+        }
+
+        .rec-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .rec-title {
+            font-weight: bold;
+            font-size: 15px;
+            color: #0f172a;
+            margin: 0 0 6px 0;
+        }
+
+        .rec-details {
+            font-size: 14px;
+            color: var(--text-main);
+            line-height: 1.6;
+            margin: 0 0 8px 0;
+        }
+
+        .rec-details a {
+            color: #0284c7;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .rec-details a:hover {
+            text-decoration: underline;
+        }
+
+        .rec-meta {
+            font-size: 12px;
+            color: var(--text-muted);
+            background: var(--tag-bg);
+            padding: 3px 8px;
+            border-radius: 4px;
+            display: inline-block;
+        }
+
+        .footer {
+            display: none;
+            margin-top: 50px;
+            text-align: center;
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.8;
+            padding-top: 25px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .footer a {
+            color: #0284c7;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        .creator {
+            font-weight: bold;
+            margin-top: 20px;
+            color: var(--primary-color);
+            font-size: 15px;
+        }
+
+        .error-msg {
+            text-align: center;
+            color: #dc2626;
+            font-weight: bold;
+            margin-top: 20px;
+            display: none;
+        }
+
+        /* הגדרות מיוחדות להדפסה ולשמירה כ-PDF */
+        @media print {
+            @page {
+                size: auto;
+                margin: 20mm 15mm; /* מסיר את כותרות השוליים הדיפולטיביות של הדפדפנים כולל הקישור והתאריך */
+            }
+            
+            body {
+                background-color: #fff;
+                padding: 0;
+            }
+            
+            .form-card, .btn-container, .creator {
+                display: none !important; /* מסיר את כפתור ההדפסה, טופס הבחירה והקרדיט לאיילת פריגוז'ין ב-PDF */
+            }
+            
+            .columns-grid {
+                grid-template-columns: 1fr 1fr 1fr !important;
+                gap: 15px !important;
+            }
+            
+            .column-card {
+                border: 1px solid #000 !important;
+                box-shadow: none !important;
+            }
+            
+            .column-title {
+                background-color: #1e3a5f !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+                color: #fff !important;
+            }
+            
+            .footer {
+                display: block !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>המלצות רפואה מונעת למבוגרים</h1>
+        <hr class="header-line">
+
+        <div class="form-card">
+            <div class="form-group">
+                <label for="age">גיל:</label>
+                <input type="number" id="age" min="20" max="120" placeholder="65">
+            </div>
+            <div class="form-group">
+                <label for="gender">מין:</label>
+                <select id="gender">
+                    <option value="female">נקבה</option>
+                    <option value="male">זכר</option>
+                </select>
+            </div>
+            <button onclick="showRecommendations()">הצג המלצות</button>
+        </div>
+
+        <div id="error-message" class="error-msg">אנא הזן גיל תקין (20 ומעלה).</div>
+
+        <div id="results-container" class="results-container">
+            <div class="btn-container">
+                <button class="print-btn" onclick="window.print()">שמור כ-PDF / הדפס</button>
+            </div>
+            
+            <div class="columns-grid">
+                <div class="column-card" id="col-prevention">
+                    <div class="column-title">ייעוץ ומניעה ראשונית</div>
+                    <div class="col-content"></div>
+                </div>
+                <div class="column-card" id="col-screening">
+                    <div class="column-title">סקירה ואיתור מוקדם</div>
+                    <div class="col-content"></div>
+                </div>
+                <div class="column-card" id="col-vaccines">
+                    <div class="column-title">חיסונים ותרופות למניעה</div>
+                    <div class="col-content"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer" id="app-footer">
+            <p>האפליקציה מבוססת על <a href="https://www.wikirefua.org.il/w/index.php?title=%D7%A7%D7%99%D7%93%D7%95%D7%9D_%D7%91%D7%A8%D7%99%D7%90%D7%95%D7%AA_%D7%95%D7%A8%D7%A4%D7%95%D7%90%D7%94_%D7%9E%D7%95%D7%A0%D7%A2%D7%AA_-_%D7%A8%D7%99%D7%9BC%D7%95%D7%96_%D7%94%D7%9E%D7%9C%D7%A6%D7%95%D7%AA_%D7%9C%D7%A4%D7%99_%D7%92%D7%99%D7%9C_-_Recommendations_by_age" target="_blank">ויקירפואה - המלצות לרפואה מונעת</a>.</p>
+            <p>למידע נוסף: <a href="https://call.gov.il/" target="_blank">אתר כל הבריאות - משרד הבריאות</a>.</p>
+            <div class="creator">נוצר ע"י איילת פריגוז'ין</div>
+        </div>
+    </div>
+
+    <script>
+        const recommendationsData = [
+            // --- עמודה 1: ייעוץ ומניעה ראשונית ---
+            { column: "prevention", title: "תזונה ופעילות גופנית", desc: "הרגלי אכילה ותזונה נכונה; 150 דקות פעילות אירובית בשבוע (ברוב ימות השבוע), משולבת בפעילות בונה כוח, אימון יציבות ואימון גמישות. דרגת המאמץ תותאם למצב הבריאות.", gender: "all", minAge: 20, maxAge: 120 },
+            { column: "prevention", title: "איתור דיכאון ואלימות במשפחה", desc: "תשאול לאיתור מוקדם לפי שיקול דעת קליני.", gender: "all", minAge: 20, maxAge: 120 },
+            { column: "prevention", title: "חומצה פולית", desc: "נטילת 0.4 מ\"ג ליום לפחות חודש לפני הכניסה להיריון ובמשך 3 חודשי ההיריון הראשונים.", gender: "female", minAge: 20, maxAge: 45 },
+            { column: "prevention", title: "תוספי תזונה - ויטמין D3 וסידן", desc: "ויטמין D3 (800-1000 יחב\"ל ביום) וסידן (1200 מ\"ג ביום, מומלץ מהתזונה ככל הניתן).", gender: "all", minAge: 65, maxAge: 120 },
+            { column: "prevention", title: "הערכה גריאטרית", desc: "כולל סקר לנפילות, ניהול הטיפול התרופתי, אבחון דמנציה במקרה של חשד קליני, ואיתור דליפת שתן.", gender: "all", minAge: 65, maxAge: 120 },
+
+            // --- עמודה 2: סקירה ואיתור מוקדם ---
+            { column: "screening", title: "מדדים ובדיקות פריפריות", desc: "מדידת לחץ דם במרפאה; מדידת BMI (משקל וגובה).", gender: "all", minAge: 20, maxAge: 29, frequency: "מדי 5 שנים" },
+            { column: "screening", title: "מדדים ובדיקות פריפריות", desc: "מדידת לחץ דם במרפאה; מדידת BMI (משקל וגובה).", gender: "all", minAge: 30, maxAge: 39, frequency: "מדי 3-5 שנים" },
+            { column: "screening", title: "מדדים ובדיקות פריפריות", desc: "מדידת לחץ דם מדי שנה (בהיעדר יתר לחץ דם ידוע); מדידת BMI.", gender: "all", minAge: 40, maxAge: 64, frequency: "מדי שנה" },
+            { column: "screening", title: "מדדים ובדיקות פריפריות", desc: "לחץ דם: מדידת לחץ דם מדי שנה (בהיעדר יתר-לחץ דם ידוע);<br>מדידת BMI.<br>שומנים: למי שלא אובחנו עד גיל 65 עם דיסליפידמיה מומלץ להמשיך לבדוק פרופיל שומנים מדי 5 שנים לפחות עד גיל 75.", gender: "all", minAge: 65, maxAge: 120 },
+            
+            { column: "screening", title: "בדיקת סוכר בדם", desc: "סקירה לסוכרת במטופלים עם עודף משקל, השמנה או גורמי סיכון מוגדרים.", gender: "all", minAge: 35, maxAge: 64, frequency: "מדי 3 שנים" },
+            { column: "screening", title: "פרופיל שומנים בדם", desc: "בגברים ובנשים (או מגיל 20 כשקיים סיכון גבוה למחלת כלי דם טרשתית ובהיפרכולסטרולמיה משפחתית).", gender: "all", minAge: 35, maxAge: 64, frequency: "מדי 5 שנים" },
+            
+            { column: "screening", title: "משטח צוואר הרחם (Pap Smear / hrHPV)", desc: "Bדיקת סקר לסרטן צוואר הרחם.", gender: "female", minAge: 25, maxAge: 39, frequency: "מדי 5 שנים" },
+            { column: "screening", title: "משטח צוואר הרחם (Pap Smear / hrHPV)", desc: "בדיקת סקר לסרטן צוואר הרחם.", gender: "female", minAge: 40, maxAge: 65, frequency: "מדי 3 שנים" },
+            { column: "screening", title: "ממוגרפיה (סרטן השד)", desc: "סקר לסרטן השד (מגיל 40 לנשים בסיכון גבוה).", gender: "female", minAge: 50, maxAge: 74, frequency: "מדי שנתיים" },
+            { column: "screening", title: "דם סמוי בצואה (סרטן המעי הגס)", desc: "דם סמוי בצואה (וקולונוסקופיה למי שנמצא חיובי, או אחת ל-5 שנים לקבוצות סיכון).", gender: "all", minAge: 50, maxAge: 74, frequency: "אחת לשנה" },
+            { column: "screening", title: "בדיקת LDCT (סרטן הריאות)", desc: "סריקה לאיתור מוקדם של סרטן ריאה למעשנים כבדים.", gender: "all", minAge: 50, maxAge: 80 },
+            { column: "screening", title: "אק\"ג (Electrocardiography)", desc: "כבסיס להשוואה עתידית (אם טרם נעשה).", gender: "all", minAge: 40, maxAge: 64 },
+            { column: "screening", title: "סקירת מפרצת אורטלית בטנית (AAA)", desc: "סקירה על-קולית (US) של הוותין הבטני לגברים המעשנים או שעישנו בעבר.", gender: "male", minAge: 65, maxAge: 74 },
+            
+            { column: "screening", title: "הערכת סיכון לדלדול עצמות (FRAX)", desc: "הערכה בעזרת שאלון לנשים לאחר גיל הפסקת הווסת. <br><a href='https://frax.shef.ac.uk/FRAX/tool.aspx?country=62' target='_blank'>למעבר למחשבון FRAX הישראלי לחץ כאן</a>.", gender: "female", minAge: 45, maxAge: 64 },
+            { column: "screening", title: "בדיקת צפיפות עצם", desc: "סקר לדלדול עצמות (בסל הבריאות מגיל 60). או בתדירות גבוהה יותר לפי קריטריונים (עיין בכל הבריאות). <br><a href='https://www.fraxplus.org/calculation-tool/' target='_blank'>מחשבון FRAX Plus הישראלי</a>", gender: "female", minAge: 60, maxAge: 120, frequency: "מדי 5 שנים" },
+
+            // --- עמודה 3: חיסונים ותרופות למניעה ---
+            { column: "vaccines", title: "חיסון דיפתריה-טטנוס", desc: "חיסון קרמת-צפדת, הראשונה מהן יחד עם חיסון לשעלת.", gender: "all", minAge: 20, maxAge: 120, frequency: "מדי 10 שנים" },
+            { column: "vaccines", title: "חיסון נגד שפעת", desc: "חיסון שנתי מומלץ לכלל האוכלוסייה.", gender: "all", minAge: 20, maxAge: 120, frequency: "מדי שנה" },
+            { column: "vaccines", title: "חיסון נגד שלבקת חוגרת (הרפס זוסטר)", desc: "חיסון למניעת המחלה וסיבוכיה.", gender: "all", minAge: 60, maxAge: 120 },
+            { column: "vaccines", title: "חיסון נגד פנוימוקוקים", desc: "חיסון פנוימווקס ו/או פרבנר לפי הפרוטוקול המעודכן.", gender: "all", minAge: 65, maxAge: 120 }
+        ];
+
+        function showRecommendations() {
+            const ageInput = document.getElementById('age').value;
+            const gender = document.getElementById('gender').value;
+            const resultsContainer = document.getElementById('results-container');
+            const errorMsg = document.getElementById('error-message');
+            const footer = document.getElementById('app-footer');
+
+            const age = parseInt(ageInput);
+
+            if (isNaN(age) || age < 20 || age > 120) {
+                errorMsg.style.display = 'block';
+                resultsContainer.style.display = 'none';
+                footer.style.display = 'none';
+                return;
+            }
+
+            errorMsg.style.display = 'none';
+
+            document.querySelector('#col-prevention .col-content').innerHTML = '';
+            document.querySelector('#col-screening .col-content').innerHTML = '';
+            document.querySelector('#col-vaccines .col-content').innerHTML = '';
+
+            const filtered = recommendationsData.filter(rec => {
+                const ageMatch = age >= rec.minAge && age <= rec.maxAge;
+                const genderMatch = rec.gender === 'all' || rec.gender === gender;
+                return ageMatch && genderMatch;
+            });
+
+            filtered.forEach(rec => {
+                const colContent = document.querySelector(`#col-${rec.column} .col-content`);
+                
+                let metaHTML = '';
+                if (rec.frequency) {
+                    metaHTML = `<div class="rec-meta">תדירות: ${rec.frequency}</div>`;
+                }
+
+                const itemHTML = `
+                    <div class="rec-item">
+                        <h3 class="rec-title">${rec.title}</h3>
+                        <p class="rec-details">${rec.desc}</p>
+                        ${metaHTML}
+                    </div>
+                `;
+                colContent.innerHTML += itemHTML;
+            });
+
+            ['prevention', 'screening', 'vaccines'].forEach(col => {
+                const content = document.querySelector(`#col-${col} .col-content`);
+                if (content.innerHTML === '') {
+                    content.innerHTML = '<p style="font-size:14px; color:var(--text-muted);">אין המלצות רלוונטיות לטווח זה.</p>';
+                }
+            });
+
+            resultsContainer.style.display = 'block';
+            footer.style.display = 'block';
+        }
+    </script>
+</body>
+</html>
